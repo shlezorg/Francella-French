@@ -16,7 +16,7 @@ function page(t) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(t.title)} · Françella French Academy</title>
   <meta name="description" content="${esc(`${t.title} with Lochana Chandrakumara. ${t.audience}`)}">
-  <meta name="theme-color" content="#15233f">
+  <meta name="theme-color" content="#0b3a8f">
   <link rel="icon" href="../../assets/img/favicon.png">
   <link rel="preload" href="../../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -29,37 +29,40 @@ function page(t) {
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header" class="site-header" style="min-height:69px"></header>
   <main id="main">
-    <section class="course-hero">
+    <section class="course-hero tone-blue ruled-bg">
       <div class="container">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Courses</a> / <span aria-current="page">${esc(t.title)}</span></nav>
-        <div class="cluster" style="margin-bottom:var(--s-3)"><span class="tag tag-blue">${esc(GROUPS[t.group].label)}</span><span class="tag">${esc(t.level)}</span></div>
-        <h1>${esc(t.title)}</h1>
-        <p class="lede">${esc(t.summary)}</p>
-        <div class="cluster">
-          <a class="btn btn-accent" href="../../app/#/enrol/${t.slug}">Request a place</a>
-          <a class="btn btn-ghost" href="#sample">Watch the free sample</a>
+        <div class="course-photo" aria-hidden="true"><img src="../../assets/img/${t.image}.webp" alt="" width="480" height="480" fetchpriority="high"></div>
+        <div class="hero-copy">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Courses</a> / <span aria-current="page">${esc(t.title)}</span></nav>
+          <div class="cluster" style="margin-bottom:var(--s-3)"><span class="tag tag-blue">${esc(GROUPS[t.group].label)}</span><span class="tag">${esc(t.level)}</span></div>
+          <h1>${esc(t.title)}</h1>
+          <p class="lede">${esc(t.summary)}</p>
+          <div class="cluster">
+            <a class="btn btn-accent" href="../../app/#/enrol/${t.slug}">Request a place</a>
+            <a class="btn btn-light" href="#sample">Watch the free sample</a>
+          </div>
         </div>
       </div>
     </section>
     <div class="container course-layout">
       <div class="stack">
         <section aria-labelledby="who">
-          <h2 id="who" style="font-size:var(--fs-xl)">Who it’s for</h2>
+          <h2 id="who">Who it’s for</h2>
           <p class="reading">${esc(t.audience)}</p>
         </section>
         <section aria-labelledby="topics">
-          <h2 id="topics" style="font-size:var(--fs-xl)">Sample topics</h2>
+          <h2 id="topics">Sample topics</h2>
           <ol class="topic-list reading">
             ${t.topics.map((x) => `<li>${esc(x)}</li>`).join('\n            ')}
           </ol>
         </section>
         <section aria-labelledby="how">
-          <h2 id="how" style="font-size:var(--fs-xl)">How classes work</h2>
+          <h2 id="how">How classes work</h2>
           <p class="reading">${esc(t.format)}</p>
           <p class="reading muted">${esc(t.parentNote)}</p>
         </section>
         <section id="sample" aria-labelledby="sample-title" style="padding-top:var(--s-4)">
-          <h2 id="sample-title" style="font-size:var(--fs-xl)">Free sample lesson</h2>
+          <h2 id="sample-title">Free sample lesson</h2>
           <p class="muted">Plays without signing in.</p>
           <div id="free-lesson-player"></div>
         </section>

@@ -2,15 +2,27 @@
 // hash router, auth guard and the app header.
 import { ROOT, html, raw, $, toast } from '../core/ui.js';
 import { getClient, getProfile, isConfigured } from '../core/supa.js';
+import { whatsappLink } from '../core/content.js';
+
+/** Background for each screen: blue by default, red or the blue/red split where
+ *  a view asks for it (see the `tones` option of startApp). */
+function setTone(tone) {
+  document.body.dataset.tone = tone || 'blue';
+}
 
 export function notConfigured(main) {
+  setTone('split');
   main.innerHTML = html`
-    <div class="auth-wrap"><div class="card stack">
-      <h1 style="font-size:var(--fs-xl)">The student portal isn’t connected yet</h1>
-      <p class="muted">This copy of the site has no backend configured. The public pages and free lessons still work.</p>
-      <p class="small muted">Developer: copy <code>.env.example</code> to <code>.env</code> and run <code>npm run dev</code>, or fill in <code>assets/js/config.js</code> for production. See the README.</p>
-      <a class="btn btn-ghost" href="${ROOT}index.html">Back to the website</a>
-    </div></div>`;
+    <div class="container"><div class="auth-wrap"><div class="card stack">
+      <p class="eyebrow" style="margin:0">Student portal</p>
+      <h1 style="font-size:var(--fs-xl)">Student login opens soon</h1>
+      <p class="muted">Lochana is getting student accounts ready. Until then you can watch a free lesson, or message her on WhatsApp to book your place.</p>
+      <div class="cluster">
+        <a class="btn btn-accent" href="${ROOT}index.html#free-lesson">Watch a free lesson</a>
+        <a class="btn btn-whatsapp" href="${whatsappLink('Hello Lochana! I would like to join a French class at Françella.')}" rel="noopener">WhatsApp Lochana</a>
+      </div>
+      <p class="small muted" style="margin:0">Site owner: the portal isn’t connected to its Supabase project yet. Follow <code>docs/SETUP-SUPABASE.md</code>, then fill in <code>assets/js/config.js</code>.</p>
+    </div></div></div>`;
 }
 
 /** Parse location.hash like '#/lesson/abc?x=1' into { parts: ['lesson','abc'], query }. */
@@ -51,7 +63,7 @@ export function renderAppHeader(el, { profile, nav, current, area }) {
  * Minimal app runtime.
  * routes: { name: async (ctx) => void } where ctx = { sb, profile, parts, query, main, setNav }
  */
-export async function startApp({ routes, publicRoutes = [], defaultRoute, header, main, nav, area, guard, loginUrl }) {
+export async function startApp({ routes, publicRoutes = [], defaultRoute, header, main, nav, area, guard, loginUrl, tones = {} }) {
   if (!isConfigured()) {
     renderAppHeader(header, { profile: null, nav: [], area });
     return notConfigured(main);
@@ -80,6 +92,7 @@ export async function startApp({ routes, publicRoutes = [], defaultRoute, header
     const view = routes[name] || routes[defaultRoute];
     const token = ++seq;
     renderAppHeader(header, { profile, nav, current: name, area });
+    setTone(tones[routes[name] ? name : defaultRoute]);
     main.innerHTML = '<div class="container"><div class="skeleton" style="height:8rem"></div></div>';
     // Each view renders into a fresh, detached <main>. It is swapped in only if
     // it is still the latest navigation, so slow views can't overwrite newer

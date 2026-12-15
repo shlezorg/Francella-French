@@ -24,31 +24,40 @@
 }
 
 :root {
-  /* Colour — ink navy, warm ivory, one restrained red */
-  --ink: #15233f;          /* headings, primary buttons, dark panels */
-  --ink-2: #22355c;        /* hover on ink */
-  --ink-3: #31476f;        /* borders on dark panels */
-  --ivory: #fbf7ef;        /* page */
-  --paper: #fffdf8;        /* cards, reading surfaces */
-  --paper-2: #f4eee1;      /* sunken areas, table stripes */
-  --line: #e4dac6;         /* workbook rules, card borders */
-  --line-strong: #c9b996;
-  --text: #15233f;
-  --text-muted: #4a5670;   /* 6.9:1 on ivory */
-  --text-on-ink: #fbf7ef;
-  --text-on-ink-muted: #c9d2e3;
-  --red: #b4233a;          /* accent text, accent buttons — 6.1:1 on ivory */
-  --red-2: #961c30;
+  /* Colour: the French flag. Bleu and rouge are used as full-bleed
+     backgrounds; ink navy carries text on light surfaces. */
+  --fr-blue: #0b3a8f;      /* bleu: hero, app background. White text 10.4:1 */
+  --fr-blue-2: #082d70;    /* hover on blue, deeper bands */
+  --fr-blue-3: #061f52;    /* footer */
+  --fr-red: #c0182f;       /* rouge: bands, accent buttons. White text 6.2:1 */
+  --fr-red-2: #9e1226;     /* hover on red */
+  --fr-red-hi: #ff5a70;    /* red on blue, large text and decoration only (3.5:1) */
+  --fr-red-soft: #ff9aa8;  /* red on blue, any size (5.2:1) */
+  --on-blue-muted: #dbe4f7;/* secondary text on blue (8.2:1) */
+  --on-red-muted: #ffe3e7; /* secondary text on red (5.1:1) */
+  --tricolour: linear-gradient(90deg, var(--fr-blue) 0 33.34%, #fff 33.34% 66.67%, var(--fr-red) 66.67% 100%);
+  --tricolour-on-light: linear-gradient(90deg, var(--fr-blue) 0 33.34%, #d9dee8 33.34% 66.67%, var(--fr-red) 66.67% 100%);
+  --rules-light: repeating-linear-gradient(to bottom, transparent 0 55px, rgba(255, 255, 255, 0.13) 55px 56px);
+
+  --ink: #13234b;          /* headings and text on light surfaces */
+  --ink-2: #22355c;
+  --ink-3: #31476f;
+  --ivory: #fbf8f2;        /* page */
+  --paper: #ffffff;        /* cards, reading surfaces */
+  --paper-2: #f3efe6;      /* sunken areas, table stripes */
+  --red: #c0182f;          /* accent text on light: 5.8:1 on ivory */
+  --red-2: #9e1226;
   --red-tint: #f8e6e5;
-  --red-bright: #e2324f;   /* decorative only (rules, dots); never text */
-  --blue: #2247a8;         /* links inside lesson text, info */
-  --blue-tint: #e7ecf8;
+  --red-bright: #e3263f;   /* decorative only (rules, dots); never small text */
+  --blue: #0b3a8f;         /* links inside lesson text, info */
+  --blue-tint: #e8eefb;
   --green: #1d6a46;        /* success */
   --green-tint: #e3f1e8;
   --amber: #8a5300;        /* warnings, pending */
   --amber-tint: #fbefd9;
   --whatsapp: #0f7a5c;     /* white text passes 5.3:1 */
-  --focus: #2247a8;
+  --text-on-ink: #ffffff;
+  --text-on-ink-muted: var(--on-blue-muted);
 
   /* Type */
   --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
@@ -69,13 +78,83 @@
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 18px;
-  --shadow-sm: 0 1px 2px rgba(21, 35, 63, 0.06), 0 1px 1px rgba(21, 35, 63, 0.04);
-  --shadow: 0 6px 18px rgba(21, 35, 63, 0.08), 0 1px 3px rgba(21, 35, 63, 0.06);
+  --shadow-sm: 0 1px 2px rgba(6, 31, 82, 0.08), 0 1px 1px rgba(6, 31, 82, 0.05);
+  --shadow: 0 10px 28px rgba(6, 31, 82, 0.16), 0 2px 6px rgba(6, 31, 82, 0.08);
+  --shadow-lg: 0 24px 60px rgba(6, 31, 82, 0.28), 0 4px 12px rgba(6, 31, 82, 0.12);
   --container: 1160px;
   --reading: 68ch;
   --touch: 44px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
+}
+
+/* Colour roles. White and ivory surfaces use the light set; full-bleed
+   .tone-* sections swap in white-on-colour. Anything that paints its own
+   light background (cards, forms, tables) is listed here so it flips back
+   to ink text even when it sits on blue or red. */
+:root,
+.light, .card, .notice, .table-wrap, .stat, .module-block, .lesson-link, .carnet-item,
+.flash, .q-edit, .banner, dialog.sheet, .portrait-caption, .vocab-list li, .chip,
+.workflow .step, .site-header, .app-header, .toast, .quote-card, .feature-cards li {
+  --text: var(--ink);
+  --text-muted: #4a5670;   /* 6.9:1 on ivory */
+  --line: #e6dfcf;         /* card borders, rules */
+  --line-strong: #c9bd9f;
+  --focus: var(--fr-blue);
+  --link-deco: var(--red-bright);
+  --link-hover: var(--red);
+  --accent-text: var(--red);
+  --eyebrow: var(--red);
+  --eyebrow-rule: var(--fr-red);
+  --btn-solid-bg: var(--fr-blue);
+  --btn-solid-hover: var(--fr-blue-2);
+  --btn-solid-fg: #fff;
+  --btn-accent-bg: var(--fr-red);
+  --btn-accent-hover: var(--fr-red-2);
+  --btn-accent-fg: #fff;
+  --btn-ghost-fg: var(--ink);
+  --btn-ghost-bd: var(--line-strong);
+  --btn-ghost-hover: var(--paper-2);
+  color: var(--text);
+}
+
+.tone-blue, .tone-red, .tone-navy, .on-ink, .panel-ink {
+  --text: #fff;
+  --text-muted: var(--on-blue-muted);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.6);
+  --focus: #fff;
+  --link-deco: var(--fr-red-hi);
+  --link-hover: #fff;
+  --accent-text: #fff;
+  --eyebrow: #fff;
+  --eyebrow-rule: var(--fr-red-hi);
+  --btn-solid-bg: #fff;
+  --btn-solid-hover: #e8eefb;
+  --btn-solid-fg: var(--fr-blue);
+  --btn-accent-bg: var(--fr-red);
+  --btn-accent-hover: var(--fr-red-2);
+  --btn-accent-fg: #fff;
+  --btn-ghost-fg: #fff;
+  --btn-ghost-bd: rgba(255, 255, 255, 0.75);
+  --btn-ghost-hover: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+}
+.tone-blue { background-color: var(--fr-blue); }
+.tone-navy, .on-ink { background-color: var(--fr-blue-2); }
+/* Red screens of the apps (body[data-tone='red'], set by app/shell.js) */
+.tone-red, .panel-ink, body[data-tone='red'] .app-main {
+  background-color: var(--fr-red);
+  --text-muted: var(--on-red-muted);
+  --link-deco: #fff;
+  --accent-text: #fff;
+  --eyebrow-rule: #fff;
+  --btn-solid-bg: var(--fr-blue);
+  --btn-solid-hover: var(--fr-blue-2);
+  --btn-solid-fg: #fff;
+  --btn-accent-bg: #fff;
+  --btn-accent-hover: #ffe3e7;
+  --btn-accent-fg: var(--fr-red-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
