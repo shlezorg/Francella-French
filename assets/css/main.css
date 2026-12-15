@@ -166,8 +166,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s-6) 0; }
 @media (min-width: 800px) { .site-footer .foot-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .site-footer .legal { border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: var(--s-7); padding-top: var(--s-5); font-size: var(--fs-xs); }
 .site-footer .brand img { height: 40px; }
-.site-footer .admin-link { display: inline-flex; align-items: center; gap: 6px; }
-.site-footer .admin-link svg { width: 16px; height: 16px; }
 
 /* ---------- Cards and surfaces ---------- */
 .card {

@@ -78,9 +78,10 @@ Never share or commit the **secret** or **service_role** key.
    where id = (select id from auth.users where email = 'her-email@example.com');
    ```
 
-3. From then on, signing in at **Student login** takes her straight to the
-   teacher admin dashboard at `/teacher/`. The footer of every page also has a
-   **Teacher admin** link.
+3. From then on she opens the admin panel at
+   `https://shlezorg.github.io/Francella-French/admin/` (bookmark it). It asks
+   her to sign in, then opens the dashboard. Signing in at **Student login**
+   also takes her there.
 
 New accounts are always created as students; only this SQL step (or
 `npm run make-teacher`) can make someone a teacher.

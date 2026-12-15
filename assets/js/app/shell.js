@@ -21,7 +21,6 @@ export function notConfigured(main) {
         <a class="btn btn-accent" href="${ROOT}index.html#free-lesson">Watch a free lesson</a>
         <a class="btn btn-whatsapp" href="${whatsappLink('Hello Lochana! I would like to join a French class at Françella.')}" rel="noopener">WhatsApp Lochana</a>
       </div>
-      <p class="small muted" style="margin:0">Site owner: the portal isn’t connected to its Supabase project yet. Follow <code>docs/SETUP-SUPABASE.md</code>, then fill in <code>assets/js/config.js</code>.</p>
     </div></div></div>`;
 }
 

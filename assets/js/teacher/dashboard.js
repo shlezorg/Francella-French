@@ -619,7 +619,7 @@ startApp({
   nav: NAV,
   defaultRoute: 'home',
   publicRoutes: [],
-  loginUrl: `${ROOT}app/#/login`,
+  loginUrl: `${ROOT}app/#/login?as=admin`,
   tones: { lesson: 'red' },
   guard: (profile) => (profile.role === 'teacher' ? null : `${ROOT}app/`),
   routes: {
