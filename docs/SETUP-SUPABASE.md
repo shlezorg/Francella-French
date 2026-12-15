@@ -20,6 +20,10 @@ It takes about 20 minutes.
 1. Open **SQL Editor** and start a new query.
 2. Paste the whole of `supabase/migrations/20261215000100_core_schema.sql` and press **Run**.
 3. Start another query, paste `supabase/migrations/20261215000200_functions_storage_catalogue.sql` and press **Run**.
+4. Start another query, paste `supabase/migrations/20261215000300_explicit_grants.sql` and press **Run**.
+   New Supabase projects don't give the website's roles access to tables by
+   default. Without this step sign-in works but every page fails with
+   "permission denied for table enrolments" (or profiles).
 
 This creates the six courses, the private storage buckets for lesson videos and
 handed-in work, and the row level security rules that keep each student's

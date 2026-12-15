@@ -80,11 +80,24 @@ async function viewLogin({ sb, profile, main, refreshProfile, query }) {
     btn.disabled = true;
     const { error } = await sb.auth.signInWithPassword({ email: String(f.get('email')).trim(), password: String(f.get('password')) });
     btn.disabled = false;
-    if (error) { err.textContent = error.message === 'Invalid login credentials' ? 'That email and password don’t match. Try again or reset your password.' : error.message; return; }
+    if (error) { err.textContent = authMessage(error); return; }
     const p = await refreshProfile();
     if (p?.role === 'teacher') { location.href = `${ROOT}admin/`; return; }
     go(nextAfterLogin('#/'));
   });
+}
+
+// Plain-English versions of the Supabase Auth errors students actually hit.
+function authMessage(error) {
+  const code = error?.code || '';
+  const msg = error?.message || 'Something went wrong. Please try again.';
+  if (error?.status === 429 || code.startsWith('over_')) return 'Too many emails have been sent in the last hour. Please wait a little and try again.';
+  if (code === 'email_not_confirmed' || /email not confirmed/i.test(msg)) return 'Please confirm your email first. Open the link we sent you, then sign in.';
+  if (code === 'user_already_exists' || /already registered/i.test(msg)) return 'An account with this email already exists. Sign in instead, or reset your password.';
+  if (code === 'invalid_credentials' || msg === 'Invalid login credentials') return 'That email and password don’t match. Try again or reset your password.';
+  if (code === 'weak_password') return 'Choose a stronger password: at least 8 characters.';
+  if (code === 'email_address_invalid' || /invalid.*email|email.*invalid/i.test(msg)) return 'That email address doesn’t look right.';
+  return msg;
 }
 
 async function viewSignup({ sb, profile, main, refreshProfile }) {
@@ -117,7 +130,13 @@ async function viewSignup({ sb, profile, main, refreshProfile }) {
       options: { data: { full_name: name }, emailRedirectTo: new URL(`${ROOT}app/`, location.href).href },
     });
     btn.disabled = false;
-    if (error) { err.textContent = error.message; return; }
+    if (error) { err.textContent = authMessage(error); return; }
+    // With email confirmation on, Supabase hides "already registered" and
+    // returns a user with no identities instead.
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      err.innerHTML = 'An account with this email already exists. <a href="#/login">Sign in</a> or <a href="#/forgot">reset your password</a>.';
+      return;
+    }
     if (!data.session) {
       authCard(main, 'Check your email', '<p>We sent a link to confirm your email address. Open it on this device, then sign in.</p><a class="btn btn-ghost" href="#/login">Back to sign in</a>');
       return;
