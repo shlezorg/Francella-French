@@ -1,6 +1,6 @@
 # Teacher guide (for Lochana)
 
-Sign in at **Student login** with your own account. Because your account is the teacher account, you go straight to the dashboard (`/teacher/`). All times you enter are **Sri Lanka time**.
+Sign in at **Student login** with your own account. Because your account is the teacher account, you go straight to the dashboard (`/admin/`, worth bookmarking). All times you enter are **Sri Lanka time**.
 
 ## Every day: “Today”
 

@@ -120,7 +120,7 @@ try {
   const teacher = await ctx('desktop');
   await step('[desktop] Lochana approves the request', async () => {
     await signIn(teacher, 'teacher.demo@francella.test');
-    await teacher.waitForURL(/teacher\//);
+    await teacher.waitForURL(/admin\//);
     const row = teacher.locator('li', { hasText: 'Nimali Test' });
     await row.waitFor();
     await teacher.screenshot({ path: `${SHOTS}/desktop-teacher-today.png`, fullPage: true });
@@ -186,7 +186,7 @@ try {
   });
 
   await step('[desktop] teacher creates a lesson, replaces its video, checks the student view, publishes', async () => {
-    await teacher.goto(`${BASE}teacher/#/course/a1`);
+    await teacher.goto(`${BASE}admin/#/course/a1`);
     await teacher.locator('[data-addlesson]').first().click();
     await teacher.waitForSelector('[data-details]');
     await teacher.fill('#t', 'Les nombres de 0 à 10');
@@ -217,7 +217,7 @@ try {
   });
 
   await step('[desktop] teacher posts a class in Sri Lanka time and gives feedback', async () => {
-    await teacher.goto(`${BASE}teacher/#/schedule`);
+    await teacher.goto(`${BASE}admin/#/schedule`);
     await teacher.selectOption('#c', { label: 'A1 Beginner French' });
     await teacher.fill('#ti', 'Live class: numbers');
     const d = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
@@ -227,7 +227,7 @@ try {
     await teacher.click('[data-session] button[type=submit]');
     await teacher.waitForSelector('text=Saved for');
     await teacher.waitForSelector('text=5:00 pm');
-    await teacher.goto(`${BASE}teacher/#/work`);
+    await teacher.goto(`${BASE}admin/#/work`);
     const card = teacher.locator('article', { hasText: 'Nimali Test' }).first();
     await card.locator('textarea').fill('Très bien ! Watch the apostrophe in j’habite.');
     await card.locator('button').click();
@@ -249,7 +249,7 @@ try {
     await other.waitForSelector('text=opens once Lochana confirms');
     await other.goto(`${BASE}app/#/`);
     await other.waitForSelector('text=No classes scheduled');
-    await other.goto(`${BASE}teacher/`);
+    await other.goto(`${BASE}admin/`);
     await other.waitForURL(/\/app\//);
     await other.context().close();
   });

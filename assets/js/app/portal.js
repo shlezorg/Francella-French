@@ -55,10 +55,11 @@ function authCard(main, title, body) {
   main.innerHTML = wrap(html`<div class="auth-wrap"><div class="card"><h1 style="font-size:var(--fs-xl)">${title}</h1>${raw(body)}</div></div>`);
 }
 
-async function viewLogin({ sb, profile, main, refreshProfile }) {
+async function viewLogin({ sb, profile, main, refreshProfile, query }) {
   if (profile) return go(profile.role === 'teacher' ? '#/account' : '#/');
   const enrolling = (sessionStorage.getItem('francella:next') || '').includes('enrol');
-  authCard(main, 'Student login', html`
+  const admin = query?.get('as') === 'admin';
+  authCard(main, admin ? 'Admin sign in' : 'Student login', html`
     ${raw(enrolling ? '<p class="notice notice-info">Sign in, or create an account, to request your place.</p>' : '<p class="muted">Welcome back. Pick up exactly where you stopped.</p>')}
     <form novalidate>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -69,7 +70,7 @@ async function viewLogin({ sb, profile, main, refreshProfile }) {
     <p class="small" style="margin-top:var(--s-4)"><a href="#/forgot">Forgot your password?</a></p>
     <hr style="margin:var(--s-4) 0">
     <p class="small muted" style="margin:0">New to Françella? <a href="#/signup">Create a student account</a></p>
-    <p class="small muted" style="margin:var(--s-2) 0 0">Lochana? Sign in here with your teacher account and the admin dashboard opens.</p>`);
+`);
   main.querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -81,7 +82,7 @@ async function viewLogin({ sb, profile, main, refreshProfile }) {
     btn.disabled = false;
     if (error) { err.textContent = error.message === 'Invalid login credentials' ? 'That email and password don’t match. Try again or reset your password.' : error.message; return; }
     const p = await refreshProfile();
-    if (p?.role === 'teacher') { location.href = `${ROOT}teacher/`; return; }
+    if (p?.role === 'teacher') { location.href = `${ROOT}admin/`; return; }
     go(nextAfterLogin('#/'));
   });
 }
@@ -381,7 +382,7 @@ async function viewLesson({ sb, profile, parts, main }) {
   main.innerHTML = html`
     ${raw(preview ? html`<div class="banner teacher"><div class="container cluster" style="justify-content:space-between">
       <span><strong>Teacher preview.</strong> This is what students see.${raw(unpublished ? ' <span class="tag tag-amber">Unpublished: students can’t see it yet</span>' : ' <span class="tag tag-green">Published</span>')} Progress is not saved.</span>
-      <a class="btn btn-ghost btn-sm" href="${ROOT}teacher/#/lesson/${lesson.id}">Back to editor</a></div></div>` : '')}
+      <a class="btn btn-ghost btn-sm" href="${ROOT}admin/#/lesson/${lesson.id}">Back to editor</a></div></div>` : '')}
     <div class="container" style="padding-top:var(--s-5)">
       <p class="crumbs"><a href="#/course/${lesson.courses.slug}">${lesson.courses.title}</a> / ${lesson.modules.title}</p>
       <div class="page-head"><div>
@@ -586,7 +587,7 @@ async function viewAccount({ sb, profile, main, refreshProfile }) {
       <div class="field"><label for="pw">New password</label><input id="pw" name="pw" type="password" minlength="8" autocomplete="new-password" required></div>
       <button class="btn" type="submit">Change password</button>
     </form>
-    ${raw(profile.role === 'teacher' ? html`<p style="margin-top:var(--s-4)"><a class="btn btn-accent" href="${ROOT}teacher/">Open the teacher dashboard</a></p>` : '')}
+    ${raw(profile.role === 'teacher' ? html`<p style="margin-top:var(--s-4)"><a class="btn btn-accent" href="${ROOT}admin/">Open the teacher dashboard</a></p>` : '')}
   </div>`);
   main.querySelector('[data-name]').addEventListener('submit', async (e) => {
     e.preventDefault();
