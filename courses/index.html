@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses · Françella French Academy</title>
+  <meta name="description" content="French courses with Lochana Chandrakumara: Grade 1–9, O/L, A/L, IGCSE, A1 Beginner and A2. Filter by school grades, exam preparation or general French.">
+  <meta name="theme-color" content="#15233f">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/config.js"></script>
+  <script type="module" src="../assets/js/core/chrome.js"></script>
+</head>
+<body data-page="courses">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header" style="min-height:69px"></header>
+  <main id="main">
+    <section class="course-hero">
+      <div class="container">
+        <p class="eyebrow">Course catalogue</p>
+        <h1>Find the right French class</h1>
+        <p class="lede">Every course has a free sample lesson. Choose a family below, open a course to see who it’s for, then request a place.</p>
+      </div>
+    </section>
+    <section class="section-tight">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="chip-row" role="group" aria-label="Filter courses" id="filters"></div>
+          <p class="muted small" id="count" aria-live="polite" style="margin:0"></p>
+        </div>
+        <div class="grid grid-3" id="course-grid"></div>
+        <div class="notice notice-info" style="margin-top:var(--s-6)">
+          <p><strong>Not sure which one?</strong> School students usually pick the course for their grade or exam. Adults and teens learning for travel, study or work start with A1, or A2 if they already know the basics. <a id="wa-help" href="https://wa.me/94767018670" rel="noopener">Ask Lochana on WhatsApp</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { html, raw, icon } from '../assets/js/core/ui.js';
+    import { TRACKS, GROUPS } from '../assets/js/core/tracks.js';
+    import { whatsappLink } from '../assets/js/core/content.js';
+
+    document.getElementById('wa-help').href = whatsappLink('Hello! Could you help me choose a French class at Françella?');
+    const FILTERS = [['all', 'All courses'], ...Object.entries(GROUPS).map(([k, g]) => [k, g.label])];
+    const params = new URLSearchParams(location.search);
+    let active = FILTERS.some(([k]) => k === params.get('group')) ? params.get('group') : 'all';
+
+    const filters = document.getElementById('filters');
+    const grid = document.getElementById('course-grid');
+    const count = document.getElementById('count');
+
+    function render() {
+      filters.innerHTML = FILTERS.map(([k, label]) => html`<button class="chip" type="button" data-group="${k}" aria-pressed="${k === active}">${label}</button>`).join('');
+      const list = TRACKS.filter((t) => active === 'all' || t.group === active);
+      count.textContent = `${list.length} ${list.length === 1 ? 'course' : 'courses'}`;
+      grid.innerHTML = list.map((t) => html`
+        <article class="card course-card">
+          <div class="thumb"><img src="../assets/img/${t.image}.webp" alt="" width="480" height="480" loading="lazy"></div>
+          <div class="body">
+            <div class="cluster" style="gap:.4rem"><span class="tag tag-blue">${GROUPS[t.group].label}</span><span class="tag">${t.level}</span></div>
+            <h3><a href="${t.slug}/">${t.title}</a></h3>
+            <p class="muted" style="margin:0">${t.audience}</p>
+            <span class="go" aria-hidden="true">See topics and free sample ${raw(icon.arrow)}</span>
+          </div>
+        </article>`).join('');
+    }
+    filters.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-group]');
+      if (!b) return;
+      active = b.dataset.group;
+      const url = new URL(location.href);
+      active === 'all' ? url.searchParams.delete('group') : url.searchParams.set('group', active);
+      history.replaceState(null, '', url);
+      render();
+      filters.querySelector(`[data-group="${active}"]`).focus();
+    });
+    render();
+  </script>
+</body>
+</html>

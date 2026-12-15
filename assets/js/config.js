@@ -1,0 +1,11 @@
+// Public runtime settings for the deployed site (GitHub Pages).
+// The anon/publishable key is safe to publish: row level security in
+// supabase/migrations decides what each visitor can read or write.
+// Leave both values empty to run the public site without a backend
+// (the free sample lesson still plays from demo/media).
+// Locally, `npm run dev` serves this file from .env instead.
+window.FRANCELLA_CONFIG = {
+  supabaseUrl: '',
+  supabaseAnonKey: '',
+  environment: 'production',
+};

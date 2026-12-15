@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a new password · Françella</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/vendor/supabase.js" defer></script>
+</head>
+<body>
+  <header class="app-header"><div class="container bar"><a class="brand" href="../index.html"><img src="../assets/img/logo-ink.png" alt="Françella" width="111" height="30"></a></div></header>
+  <main id="main" class="app-main container">
+    <div class="auth-wrap"><div class="card">
+      <h1 style="font-size:var(--fs-xl)">Choose a new password</h1>
+      <div data-state><p class="muted">Checking your reset link…</p></div>
+    </div></div>
+  </main>
+  <script type="module">
+    import { getClient } from '../assets/js/core/supa.js';
+    import { html } from '../assets/js/core/ui.js';
+    const box = document.querySelector('[data-state]');
+    const sb = await getClient();
+    // The recovery link arrives with ?code=…; supabase-js exchanges it for a session.
+    const code = new URLSearchParams(location.search).get('code');
+    if (sb && code) { try { await sb.auth.exchangeCodeForSession(code); } catch { /* handled below */ } }
+    const { data } = sb ? await sb.auth.getSession() : { data: {} };
+    if (!data?.session) {
+      box.innerHTML = '<p class="notice notice-warn">This link has expired or was already used. <a href="./#/forgot">Send a new one</a>.</p>';
+    } else {
+      box.innerHTML = html`<form novalidate>
+        <p class="muted">For ${data.session.user.email}</p>
+        <div class="field"><label for="pw">New password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required></div>
+        <p class="form-error" role="alert" data-err></p>
+        <button class="btn btn-accent btn-block" type="submit">Save password</button></form>`;
+      box.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = document.getElementById('pw').value;
+        if (pw.length < 8) { box.querySelector('[data-err]').textContent = 'Use at least 8 characters.'; return; }
+        const { error } = await sb.auth.updateUser({ password: pw });
+        if (error) { box.querySelector('[data-err]').textContent = error.message; return; }
+        box.innerHTML = '<p class="notice notice-ok">Password saved.</p><a class="btn btn-accent" href="./">Go to my learning</a>';
+      });
+    }
+  </script>
+</body>
+</html>
