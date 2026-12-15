@@ -5,7 +5,7 @@
 // (the free sample lesson still plays from demo/media).
 // Locally, `npm run dev` serves this file from .env instead.
 window.FRANCELLA_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://rqmgrbpjejmeyjtmxwbq.supabase.co',
+  supabaseAnonKey: 'sb_publishable_KL4hpNc3nW7CD2BBldD0BA_H6BsK8mm',
   environment: 'production',
 };
