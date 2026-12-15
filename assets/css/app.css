@@ -1,0 +1,112 @@
+/* Student portal and teacher dashboard. */
+
+.app-header { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
+.app-header .bar { display: flex; align-items: center; gap: var(--s-3); min-height: 64px; }
+.app-header .brand img { height: 30px; }
+.app-header .who { font-size: var(--fs-xs); color: var(--text-muted); }
+.app-nav { display: flex; gap: var(--s-1); overflow-x: auto; }
+.app-nav a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 var(--s-3); text-decoration: none; font-weight: 600; font-size: var(--fs-sm); border-radius: 999px; white-space: nowrap; }
+.app-nav a[aria-current='page'] { background: var(--ink); color: var(--text-on-ink); }
+.app-nav a:hover:not([aria-current='page']) { background: var(--paper-2); color: var(--ink); }
+.app-subnav { border-top: 1px solid var(--line); }
+@media (min-width: 860px) { .app-subnav { border-top: 0; } }
+
+.app-main { padding: var(--s-6) 0 var(--s-8); min-height: 70vh; }
+.app-main h1 { font-size: var(--fs-2xl); }
+.page-head { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: end; justify-content: space-between; margin-bottom: var(--s-5); }
+.page-head p { margin: 0; }
+.crumbs { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: var(--s-2); }
+.crumbs a { color: var(--text-muted); }
+
+.dash { display: grid; gap: var(--s-5); }
+@media (min-width: 1000px) { .dash { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
+.dash-col { display: grid; gap: var(--s-5); }
+.continue { display: grid; gap: var(--s-4); }
+@media (min-width: 640px) { .continue { grid-template-columns: 1fr auto; align-items: center; } }
+.continue h2 { font-size: var(--fs-xl); margin-bottom: var(--s-1); color: var(--text-on-ink); }
+.continue p { color: var(--text-on-ink-muted); margin: 0; }
+
+.list { list-style: none; padding: 0; margin: 0; }
+.list > li { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.list > li:last-child { border-bottom: 0; }
+.row { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.row-main { min-width: 0; flex: 1 1 220px; }
+.row-main strong { display: block; }
+
+.auth-wrap { max-width: 440px; margin: var(--s-6) auto; }
+.auth-wrap .card { padding: var(--s-6); }
+
+/* Course outline */
+.module { margin-bottom: var(--s-5); }
+.module h2 { font-size: var(--fs-lg); display: flex; gap: var(--s-2); align-items: baseline; }
+.module h2 .n { font-style: italic; color: var(--red); font-weight: 500; }
+.lesson-link { display: grid; grid-template-columns: 2rem 1fr auto; gap: var(--s-3); align-items: center; min-height: 56px; padding: var(--s-2) var(--s-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); text-decoration: none; margin-bottom: var(--s-2); }
+.lesson-link:hover { border-color: var(--ink); color: var(--ink); }
+.lesson-link .state { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; }
+.lesson-link .state.done { background: var(--green); border-color: var(--green); color: #fff; }
+.lesson-link .state.started { border-color: var(--ink); border-style: dashed; }
+.lesson-link .state svg { width: 16px; height: 16px; }
+
+/* Lesson page */
+.lesson-grid { display: grid; gap: var(--s-6); }
+@media (min-width: 1080px) { .lesson-grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }
+.lesson-side { display: grid; gap: var(--s-4); }
+@media (min-width: 1080px) { .lesson-side { position: sticky; top: 84px; } }
+.lesson-section { margin-top: var(--s-6); }
+.lesson-section > h2 { font-size: var(--fs-xl); }
+.lesson-nav { display: flex; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-7); flex-wrap: wrap; }
+
+.quiz-q { padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.quiz-q legend { font-weight: 600; margin-bottom: var(--s-3); padding: 0; }
+.quiz-q fieldset { border: 0; padding: 0; margin: 0; }
+.option { display: flex; gap: var(--s-3); align-items: center; min-height: var(--touch); padding: var(--s-2) var(--s-3); border: 1.5px solid var(--line); border-radius: var(--radius); margin-bottom: var(--s-2); background: #fff; cursor: pointer; }
+.option:has(input:checked) { border-color: var(--ink); background: var(--blue-tint); }
+.option input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+.result { margin-top: var(--s-2); padding: var(--s-3); border-radius: var(--radius); font-size: var(--fs-sm); }
+.result.ok { background: var(--green-tint); }
+.result.no { background: var(--red-tint); }
+.score { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1; }
+
+.accent-keys { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s-2) 0; }
+.accent-keys button { min-width: 44px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: #fff; font: 600 var(--fs-md) var(--font-ui); color: var(--ink); cursor: pointer; }
+.accent-keys button:hover { background: var(--paper-2); }
+.diff span { padding: 0 2px; border-radius: 3px; }
+.diff .miss { background: var(--red-tint); color: var(--red-2); text-decoration: underline wavy; }
+.diff .hit { background: var(--green-tint); }
+
+.banner { padding: var(--s-3) 0; font-size: var(--fs-sm); }
+.banner.teacher { background: var(--amber-tint); border-bottom: 1px solid #f0d9ad; }
+.banner.sample { background: var(--amber-tint); }
+
+/* Carnet */
+.carnet-list { display: grid; gap: var(--s-3); }
+@media (min-width: 760px) { .carnet-list { grid-template-columns: repeat(2, 1fr); } }
+.carnet-item { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2); padding: var(--s-4); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.carnet-item .fr { font-size: var(--fs-lg); }
+.carnet-item p { margin: 0; }
+.carnet-item .ex { font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--s-1); }
+.box-dots { display: inline-flex; gap: 3px; }
+.box-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: inline-block; }
+.box-dots i.on { background: var(--green); }
+
+/* Teacher dashboard */
+.t-layout { display: grid; gap: var(--s-5); }
+.editor-grid { display: grid; gap: var(--s-5); }
+@media (min-width: 1000px) { .editor-grid { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+.order-btns { display: inline-flex; gap: 4px; }
+.order-btns .btn { padding-inline: 0.55rem; }
+.module-block { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); margin-bottom: var(--s-4); }
+.module-block > header { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+.module-block > header h3 { margin: 0; font-size: var(--fs-lg); }
+.module-block ol { list-style: none; margin: 0; padding: var(--s-2) var(--s-4); }
+.module-block ol li { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.module-block ol li:last-child { border-bottom: 0; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); }
+.stat { padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.stat b { display: block; font-family: var(--font-display); font-size: var(--fs-2xl); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--text-muted); font-size: var(--fs-sm); }
+.q-edit { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-4); margin-bottom: var(--s-3); background: #fff; }
+.workflow { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: var(--fs-sm); }
+.workflow .step { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); }
+.workflow .step.done { background: var(--green-tint); border-color: #c4e0cf; color: var(--green); }
+.workflow .step.now { background: var(--ink); border-color: var(--ink); color: var(--text-on-ink); }

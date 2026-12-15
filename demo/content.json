@@ -1,0 +1,201 @@
+{
+  "_about": "SAMPLE CONTENT for Françella French Academy. Original scripts written for this project; audio is synthesised with espeak-ng + MBROLA and slides are rendered by scripts/media/make_demo_media.py. Used by the media script and by scripts/seed-demo.mjs. Replace freely.",
+  "tracks": {
+    "a1": {
+      "module": {
+        "title": "Bonjour ! Greetings and introductions",
+        "summary": "Say hello and goodbye, ask how someone is, and introduce yourself in a few short sentences."
+      },
+      "lessons": [
+        {
+          "key": "a1-greetings",
+          "title": "Saying hello and goodbye",
+          "summary": "The everyday greetings you will hear in your first week of French, and when to use each one.",
+          "preview": true,
+          "voice": "mb-fr4",
+          "lines": [
+            { "fr": "Bonjour ! Bienvenue chez Françella.", "en": "Hello! Welcome to Françella." },
+            { "fr": "Le matin et l'après-midi, on dit : bonjour.", "en": "In the morning and afternoon, we say: bonjour." },
+            { "fr": "Le soir, on dit : bonsoir.", "en": "In the evening, we say: bonsoir." },
+            { "fr": "Avec un ami, on peut dire : salut !", "en": "With a friend, you can say: salut!" },
+            { "fr": "Comment ça va ?", "en": "How are you?" },
+            { "fr": "Ça va bien, merci. Et toi ?", "en": "I'm well, thank you. And you?" },
+            { "fr": "Pour partir, on dit : au revoir, à bientôt !", "en": "When leaving, we say: goodbye, see you soon!" }
+          ],
+          "vocab": [
+            { "french": "bonjour", "english": "hello, good morning", "example_fr": "Bonjour, madame !", "example_en": "Good morning, madam!" },
+            { "french": "bonsoir", "english": "good evening", "example_fr": "Bonsoir, tout le monde.", "example_en": "Good evening, everyone." },
+            { "french": "salut", "english": "hi / bye (informal)", "example_fr": "Salut, Amaya ! Ça va ?", "example_en": "Hi, Amaya! How's it going?" },
+            { "french": "Comment ça va ?", "english": "How are you?", "example_fr": "Bonjour, Paul. Comment ça va ?", "example_en": "Hello, Paul. How are you?" },
+            { "french": "au revoir", "english": "goodbye", "example_fr": "Au revoir et merci !", "example_en": "Goodbye and thank you!" },
+            { "french": "à bientôt", "english": "see you soon", "example_fr": "À bientôt, à samedi !", "example_en": "See you soon, see you on Saturday!" }
+          ],
+          "quiz": [
+            { "prompt": "It is 8 pm and you arrive at a friend's family dinner. What do you say?", "options": ["Bonjour", "Bonsoir", "Au revoir"], "correct": "Bonsoir", "explanation": "Bonsoir is used in the evening. Bonjour is for the morning and afternoon." },
+            { "prompt": "Which greeting is informal, for friends only?", "options": ["Salut", "Bonjour", "Bonsoir"], "correct": "Salut", "explanation": "Salut is friendly and informal. With a teacher, use bonjour." },
+            { "prompt": "Complete: « Ça va bien, merci. Et ___ ? » (to a friend)", "options": ["toi", "tu", "te"], "correct": "toi", "explanation": "After et, French uses the stressed pronoun toi: « Et toi ? »." },
+            { "prompt": "Type the French for 'see you soon'.", "kind": "text", "correct": "à bientôt|a bientot|à bientôt !", "explanation": "À bientôt. Remember the accent on à and the circumflex in bientôt." },
+            { "prompt": "What does « Comment ça va ? » mean?", "options": ["How are you?", "What is your name?", "Where do you live?"], "correct": "How are you?", "explanation": "Comment ça va ? asks how someone is. The usual answer is « Ça va bien, merci »." }
+          ]
+        },
+        {
+          "key": "a1-introductions",
+          "title": "Introducing yourself",
+          "summary": "Give your name, age, where you live and which languages you speak, then ask the other person.",
+          "preview": false,
+          "voice": "mb-fr4",
+          "lines": [
+            { "fr": "Je m'appelle Nimali.", "en": "My name is Nimali." },
+            { "fr": "J'ai quatorze ans.", "en": "I am fourteen years old." },
+            { "fr": "J'habite à Colombo, au Sri Lanka.", "en": "I live in Colombo, in Sri Lanka." },
+            { "fr": "Je parle cinghalais, anglais et un peu français.", "en": "I speak Sinhala, English and a little French." },
+            { "fr": "Enchantée !", "en": "Nice to meet you! (said by a woman or girl)" },
+            { "fr": "Et toi, comment tu t'appelles ?", "en": "And you, what's your name?" },
+            { "fr": "Tu as quel âge ? Tu habites où ?", "en": "How old are you? Where do you live?" }
+          ],
+          "vocab": [
+            { "french": "je m'appelle", "english": "my name is", "example_fr": "Je m'appelle Ravi.", "example_en": "My name is Ravi." },
+            { "french": "j'ai … ans", "english": "I am … years old", "example_fr": "J'ai douze ans.", "example_en": "I am twelve years old." },
+            { "french": "j'habite à", "english": "I live in (a town)", "example_fr": "J'habite à Kandy.", "example_en": "I live in Kandy." },
+            { "french": "je parle", "english": "I speak", "example_fr": "Je parle anglais et un peu français.", "example_en": "I speak English and a little French." },
+            { "french": "enchanté / enchantée", "english": "nice to meet you", "example_fr": "Enchantée, je suis Amaya.", "example_en": "Nice to meet you, I'm Amaya." },
+            { "french": "Comment tu t'appelles ?", "english": "What's your name?", "example_fr": "Salut ! Comment tu t'appelles ?", "example_en": "Hi! What's your name?" }
+          ],
+          "quiz": [
+            { "prompt": "Choose the correct way to say 'I am 14 years old'.", "options": ["J'ai quatorze ans", "Je suis quatorze ans", "J'ai quatorze"], "correct": "J'ai quatorze ans", "explanation": "French uses avoir (to have) for age, and you must say ans: « J'ai quatorze ans »." },
+            { "prompt": "Complete: « J'habite ___ Colombo. »", "options": ["à", "en", "au"], "correct": "à", "explanation": "Use à before the name of a town or city: à Colombo, à Paris." },
+            { "prompt": "Nimali is a girl. Which form does she write?", "options": ["Enchantée", "Enchanté", "Enchantés"], "correct": "Enchantée", "explanation": "A woman or girl writes enchantée with an extra e. It sounds the same." },
+            { "prompt": "Type the question 'What's your name?' (informal).", "kind": "text", "correct": "Comment tu t'appelles ?|Comment tu t'appelles|Tu t'appelles comment ?|Tu t'appelles comment", "explanation": "« Comment tu t'appelles ? » In speech you will also hear « Tu t'appelles comment ? »." },
+            { "prompt": "« Je parle un peu français » means…", "options": ["I speak a little French", "I speak French well", "I don't speak French"], "correct": "I speak a little French", "explanation": "Un peu means a little." }
+          ],
+          "dictation": { "text": "Bonjour, je m'appelle Paul. J'ai douze ans et j'habite à Kandy. Et toi ?", "voice": "mb-fr1" },
+          "worksheet": true
+        }
+      ]
+    },
+    "grade-1-9": {
+      "module": { "title": "Les couleurs : colours", "summary": "A short, bright first lesson for young learners." },
+      "lessons": [
+        {
+          "key": "g19-colours",
+          "title": "Colours around me",
+          "summary": "Six colours and how to say what colour something is.",
+          "preview": true,
+          "voice": "mb-fr4",
+          "lines": [
+            { "fr": "Bonjour les enfants ! Aujourd'hui : les couleurs.", "en": "Hello children! Today: colours." },
+            { "fr": "Rouge, bleu, vert.", "en": "Red, blue, green." },
+            { "fr": "Jaune, blanc, noir.", "en": "Yellow, white, black." },
+            { "fr": "La mangue est jaune.", "en": "The mango is yellow." },
+            { "fr": "Le ciel est bleu.", "en": "The sky is blue." },
+            { "fr": "Et ton cartable ? Il est de quelle couleur ?", "en": "And your school bag? What colour is it?" }
+          ],
+          "vocab": [
+            { "french": "rouge", "english": "red", "example_fr": "La pomme est rouge.", "example_en": "The apple is red." },
+            { "french": "bleu", "english": "blue", "example_fr": "Le ciel est bleu.", "example_en": "The sky is blue." },
+            { "french": "jaune", "english": "yellow", "example_fr": "La mangue est jaune.", "example_en": "The mango is yellow." }
+          ]
+        }
+      ]
+    },
+    "ol": {
+      "module": { "title": "Ma journée : my school day", "summary": "Describing routines in the present tense, a core O/L topic." },
+      "lessons": [
+        {
+          "key": "ol-day",
+          "title": "Describing your school day",
+          "summary": "Reflexive verbs, times and connectors for a short paragraph about your day.",
+          "preview": true,
+          "voice": "mb-fr1",
+          "lines": [
+            { "fr": "Je me lève à six heures.", "en": "I get up at six o'clock." },
+            { "fr": "Je prends le petit-déjeuner avec ma famille.", "en": "I have breakfast with my family." },
+            { "fr": "Ensuite, je vais à l'école en bus.", "en": "Then I go to school by bus." },
+            { "fr": "Les cours commencent à sept heures et demie.", "en": "Lessons start at half past seven." },
+            { "fr": "Après l'école, je fais mes devoirs.", "en": "After school, I do my homework." },
+            { "fr": "Je me couche vers dix heures.", "en": "I go to bed at around ten." }
+          ],
+          "vocab": [
+            { "french": "se lever", "english": "to get up", "example_fr": "Je me lève tôt le lundi.", "example_en": "I get up early on Mondays." },
+            { "french": "ensuite", "english": "then, next", "example_fr": "Ensuite, je prends le bus.", "example_en": "Then I take the bus." },
+            { "french": "les devoirs", "english": "homework", "example_fr": "Je fais mes devoirs le soir.", "example_en": "I do my homework in the evening." }
+          ]
+        }
+      ]
+    },
+    "al": {
+      "module": { "title": "Donner son avis : giving an opinion", "summary": "Structuring an argument for essays and oral work." },
+      "lessons": [
+        {
+          "key": "al-opinion",
+          "title": "Expressing and supporting an opinion",
+          "summary": "Phrases to state a view, concede a point and conclude, with the subjunctive after il faut que.",
+          "preview": true,
+          "voice": "mb-fr1",
+          "lines": [
+            { "fr": "À mon avis, les réseaux sociaux ont deux visages.", "en": "In my opinion, social media has two faces." },
+            { "fr": "D'une part, ils nous permettent de rester en contact.", "en": "On the one hand, they let us stay in touch." },
+            { "fr": "D'autre part, ils peuvent nuire à la concentration.", "en": "On the other hand, they can harm concentration." },
+            { "fr": "Il est vrai que l'information circule plus vite.", "en": "It is true that information travels faster." },
+            { "fr": "Cependant, il faut que chacun vérifie ses sources.", "en": "However, everyone must check their sources." },
+            { "fr": "En conclusion, tout dépend de l'usage que l'on en fait.", "en": "In conclusion, it all depends on how we use them." }
+          ],
+          "vocab": [
+            { "french": "à mon avis", "english": "in my opinion", "example_fr": "À mon avis, ce film est trop long.", "example_en": "In my opinion, this film is too long." },
+            { "french": "cependant", "english": "however", "example_fr": "Cependant, il reste des problèmes.", "example_en": "However, some problems remain." },
+            { "french": "il faut que + subjonctif", "english": "it is necessary that", "example_fr": "Il faut que tu fasses attention.", "example_en": "You need to be careful." }
+          ]
+        }
+      ]
+    },
+    "a2": {
+      "module": { "title": "Le week-end dernier : last weekend", "summary": "Talking about the past with the passé composé." },
+      "lessons": [
+        {
+          "key": "a2-weekend",
+          "title": "What did you do last weekend?",
+          "summary": "Passé composé with avoir and être in a short travel story.",
+          "preview": true,
+          "voice": "mb-fr4",
+          "lines": [
+            { "fr": "Le week-end dernier, je suis allée à Galle.", "en": "Last weekend, I went to Galle." },
+            { "fr": "J'ai pris le train avec ma sœur.", "en": "I took the train with my sister." },
+            { "fr": "Nous avons visité le fort.", "en": "We visited the fort." },
+            { "fr": "Nous avons mangé du poisson au bord de la mer.", "en": "We ate fish by the sea." },
+            { "fr": "Nous sommes rentrées dimanche soir.", "en": "We came home on Sunday evening." },
+            { "fr": "Et toi, qu'est-ce que tu as fait ?", "en": "And you, what did you do?" }
+          ],
+          "vocab": [
+            { "french": "le week-end dernier", "english": "last weekend", "example_fr": "Le week-end dernier, j'ai joué au cricket.", "example_en": "Last weekend, I played cricket." },
+            { "french": "je suis allé(e)", "english": "I went", "example_fr": "Je suis allée chez ma grand-mère.", "example_en": "I went to my grandmother's." },
+            { "french": "rentrer", "english": "to go back home", "example_fr": "Nous sommes rentrés tard.", "example_en": "We came home late." }
+          ]
+        }
+      ]
+    },
+    "igcse": {
+      "module": { "title": "Ma ville : my town", "summary": "Describing where you live, a recurring IGCSE writing and speaking theme." },
+      "lessons": [
+        {
+          "key": "igcse-town",
+          "title": "Describing your town",
+          "summary": "Il y a, adjectives and opinions to describe a town and what you would change.",
+          "preview": true,
+          "voice": "mb-fr1",
+          "lines": [
+            { "fr": "J'habite dans une ville au bord de la mer.", "en": "I live in a town by the sea." },
+            { "fr": "Dans ma ville, il y a un marché animé et une belle plage.", "en": "In my town, there is a lively market and a beautiful beach." },
+            { "fr": "Il n'y a pas de cinéma, c'est dommage.", "en": "There is no cinema, which is a shame." },
+            { "fr": "Ce que j'aime le plus, c'est le calme le soir.", "en": "What I like most is the calm in the evening." },
+            { "fr": "Si je pouvais, je construirais une bibliothèque.", "en": "If I could, I would build a library." }
+          ],
+          "vocab": [
+            { "french": "il y a", "english": "there is / there are", "example_fr": "Il y a un parc près de chez moi.", "example_en": "There is a park near my home." },
+            { "french": "c'est dommage", "english": "it's a shame", "example_fr": "Il pleut, c'est dommage.", "example_en": "It's raining, what a shame." },
+            { "french": "si je pouvais", "english": "if I could", "example_fr": "Si je pouvais, je voyagerais en France.", "example_en": "If I could, I would travel to France." }
+          ]
+        }
+      ]
+    }
+  }
+}

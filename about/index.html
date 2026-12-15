@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Lochana Chandrakumara · Françella French Academy</title>
+  <meta name="description" content="Meet Lochana Chandrakumara, the French teacher behind Françella French Academy, and see how her classes work.">
+  <meta name="theme-color" content="#15233f">
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/config.js"></script>
+  <script type="module" src="../assets/js/core/chrome.js"></script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header" style="min-height:69px"></header>
+  <main id="main">
+    <section class="section">
+      <div class="container profile-grid">
+        <div>
+          <div class="portrait-stage">
+            <img src="../assets/img/lochana-portrait-480.webp"
+                 srcset="../assets/img/lochana-portrait-480.webp 480w, ../assets/img/lochana-portrait-800.webp 800w"
+                 sizes="(min-width: 900px) 360px, 80vw" width="480" height="693"
+                 alt="Lochana Chandrakumara, French teacher">
+          </div>
+        </div>
+        <div class="reading">
+          <p class="eyebrow">Your teacher</p>
+          <h1 style="font-size:var(--fs-2xl)">Lochana Chandrakumara</h1>
+          <p class="muted" data-credential></p>
+          <p class="lede" data-bio></p>
+          <blockquote class="pull" data-quote></blockquote>
+
+          <h2 style="font-size:var(--fs-xl);margin-top:var(--s-6)">How I teach</h2>
+          <ul class="feature-list" style="grid-template-columns:1fr" id="approach"></ul>
+
+          <h2 style="font-size:var(--fs-xl);margin-top:var(--s-6)">A week in class</h2>
+          <ol class="topic-list">
+            <li><span><strong>Live class.</strong> We meet online at a fixed time, shown in Sri Lanka time in your portal, with the join link one tap away.</span></li>
+            <li><span><strong>Video lesson.</strong> The key points are recorded with French captions, so you can replay them, slow them down and read along.</span></li>
+            <li><span><strong>Practice.</strong> A worksheet, a dictation and a short quiz with explanations for every answer.</span></li>
+            <li><span><strong>Vocabulary.</strong> New words go into Le Carnet Françella, where you hear them and review them as flashcards.</span></li>
+            <li><span><strong>Feedback.</strong> I read your work and leave comments you and your parents can see.</span></li>
+          </ol>
+
+          <div class="cluster" style="margin-top:var(--s-6)">
+            <a class="btn btn-accent" href="../courses/">Find a class</a>
+            <a class="btn btn-whatsapp" id="wa" href="https://wa.me/94767018670" rel="noopener">Message on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { html } from '../assets/js/core/ui.js';
+    import { BIO, CREDENTIAL, whatsappLink } from '../assets/js/core/content.js';
+    document.querySelector('[data-credential]').textContent = CREDENTIAL.text;
+    document.querySelector('[data-bio]').textContent = BIO.intro;
+    document.querySelector('[data-quote]').innerHTML = html`${BIO.quote.text}<footer>Lochana</footer>`;
+    document.getElementById('approach').innerHTML = BIO.approach.map((a) => html`<li><h3>${a.title}</h3><p>${a.text}</p></li>`).join('');
+    document.getElementById('wa').href = whatsappLink('Hello Lochana! I would like to ask about French classes.');
+  </script>
+</body>
+</html>

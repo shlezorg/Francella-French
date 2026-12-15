@@ -1,0 +1,83 @@
+/* Françella design tokens — shared by the public site, student portal and
+   teacher dashboard. Change colours, type and spacing here only. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces-italic-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour — ink navy, warm ivory, one restrained red */
+  --ink: #15233f;          /* headings, primary buttons, dark panels */
+  --ink-2: #22355c;        /* hover on ink */
+  --ink-3: #31476f;        /* borders on dark panels */
+  --ivory: #fbf7ef;        /* page */
+  --paper: #fffdf8;        /* cards, reading surfaces */
+  --paper-2: #f4eee1;      /* sunken areas, table stripes */
+  --line: #e4dac6;         /* workbook rules, card borders */
+  --line-strong: #c9b996;
+  --text: #15233f;
+  --text-muted: #4a5670;   /* 6.9:1 on ivory */
+  --text-on-ink: #fbf7ef;
+  --text-on-ink-muted: #c9d2e3;
+  --red: #b4233a;          /* accent text, accent buttons — 6.1:1 on ivory */
+  --red-2: #961c30;
+  --red-tint: #f8e6e5;
+  --red-bright: #e2324f;   /* decorative only (rules, dots); never text */
+  --blue: #2247a8;         /* links inside lesson text, info */
+  --blue-tint: #e7ecf8;
+  --green: #1d6a46;        /* success */
+  --green-tint: #e3f1e8;
+  --amber: #8a5300;        /* warnings, pending */
+  --amber-tint: #fbefd9;
+  --whatsapp: #0f7a5c;     /* white text passes 5.3:1 */
+  --focus: #2247a8;
+
+  /* Type */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.8125rem;   /* 13px: small labels, never below this */
+  --fs-sm: 0.9375rem;   /* 15px */
+  --fs-md: 1.0625rem;   /* 17px: body and lesson text */
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --fs-3xl: clamp(2.5rem, 1.7rem + 3.6vw, 4.25rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.6;
+
+  /* Space, shape, depth */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 6rem;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(21, 35, 63, 0.06), 0 1px 1px rgba(21, 35, 63, 0.04);
+  --shadow: 0 6px 18px rgba(21, 35, 63, 0.08), 0 1px 3px rgba(21, 35, 63, 0.06);
+  --container: 1160px;
+  --reading: 68ch;
+  --touch: 44px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}
