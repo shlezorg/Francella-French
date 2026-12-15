@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Françella French Academy · French lessons with Lochana Chandrakumara</title>
   <meta name="description" content="Online French classes with Lochana Chandrakumara: Grade 1–9, O/L, A/L, IGCSE, and CEFR A1–A2. Watch a free lesson, then request a place.">
-  <meta name="theme-color" content="#15233f">
+  <meta name="theme-color" content="#0b3a8f">
   <link rel="icon" href="assets/img/favicon.png">
   <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/lochana-portrait-480.webp" imagesrcset="assets/img/lochana-portrait-480.webp 480w, assets/img/lochana-portrait-800.webp 800w" imagesizes="(min-width: 900px) 380px, 80vw">
+  <link rel="preload" as="image" href="assets/img/lochana-portrait-480.webp" imagesrcset="assets/img/lochana-portrait-480.webp 480w, assets/img/lochana-portrait-800.webp 800w" imagesizes="(min-width: 900px) 380px, 180px">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -21,26 +21,26 @@
   <header id="site-header" class="site-header" style="min-height:69px"></header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero tone-blue" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">Online French classes</p>
-          <h1>Learn French with <em>confidence</em>, one clear lesson at a time.</h1>
+          <h1 id="hero-title">Learn French with <em>confidence</em>, one clear lesson at a time.</h1>
           <p class="lede">Small, friendly classes with Lochana Chandrakumara, from Grade 1 to A/L, Cambridge IGCSE and the A1–A2 levels. Every lesson comes with a video you can replay, practice and a short quiz.</p>
           <div class="hero-ctas">
             <a class="btn btn-accent" href="courses/">Find the right class</a>
-            <a class="btn btn-ghost" href="#free-lesson">Watch a free lesson</a>
+            <a class="btn btn-light" href="#free-lesson">Watch a free lesson</a>
           </div>
           <div class="hero-meta">
             <span>Already a student? <a href="app/">Student login</a></span>
             <span>Questions first? <a data-wa href="https://wa.me/94767018670" rel="noopener">Message Lochana on WhatsApp</a></span>
           </div>
         </div>
-        <div>
+        <div class="hero-portrait">
           <div class="portrait-stage">
             <img src="assets/img/lochana-portrait-480.webp"
                  srcset="assets/img/lochana-portrait-480.webp 480w, assets/img/lochana-portrait-800.webp 800w"
-                 sizes="(min-width: 900px) 380px, 80vw" width="480" height="693"
+                 sizes="(min-width: 900px) 380px, 180px" width="480" height="693"
                  alt="Lochana Chandrakumara, French teacher, smiling in a white jacket" fetchpriority="high">
           </div>
           <div class="portrait-caption">
@@ -55,7 +55,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Try it now · no sign-in</p>
-          <h2 id="free-title">Watch a free lesson</h2>
+          <div class="head-rule"><h2 id="free-title">Watch a free lesson</h2><span class="tricolour" aria-hidden="true"></span></div>
           <p>Press play, read along with the French captions and tap any line of the transcript to hear it again.</p>
         </div>
         <div id="free-lesson-player"></div>
@@ -68,16 +68,14 @@
 
     <section class="section" aria-labelledby="find-title">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">For parents and students</p>
-          <h2 id="find-title">Find the right class</h2>
-          <p>Six tracks in three families. Pick the one that matches your school year or goal, or ask Lochana to suggest one.</p>
-        </div>
-        <div class="grid grid-3" id="group-cards"></div>
+        <p class="eyebrow">For parents and students</p>
+        <div class="head-rule"><h2 id="find-title">Find your French class</h2><span class="tricolour" aria-hidden="true"></span></div>
+        <p class="lede" style="margin:calc(var(--s-4) * -1) 0 var(--s-6)">Six tracks in three families. Pick the one that matches your school year or goal, or ask Lochana to suggest one.</p>
+        <div class="group-cols" id="group-cards"></div>
       </div>
     </section>
 
-    <section class="section-tight" aria-labelledby="how-title">
+    <section class="section tone-blue ruled-bg" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">How it works</p>
@@ -99,7 +97,7 @@
           <h2 id="tools-title">Everything in one place</h2>
           <p>The learning tools Françella has always promised, now built in.</p>
         </div>
-        <ul class="feature-list">
+        <ul class="feature-list feature-cards">
           <li><h3>Progress you can see</h3><p>Completed lessons, quiz scores and where you stopped in each video are saved for you.</p></li>
           <li><h3>Weekly tasks and quizzes</h3><p>Short quizzes after each lesson, with an explanation for every answer.</p></li>
           <li><h3>Vocabulary that sticks</h3><p>Save words from lessons to Le Carnet Françella, hear them, and review them as flashcards.</p></li>
@@ -110,17 +108,15 @@
       </div>
     </section>
 
-    <section class="section-tight" aria-labelledby="carnet-title">
-      <div class="container">
-        <div class="panel-ink carnet-spot on-ink">
-          <div>
-            <p class="eyebrow">Signature feature</p>
-            <h2 id="carnet-title">Le Carnet Françella</h2>
-            <p>Your personal French notebook. Save a word straight from a lesson with its example sentence, hear how it sounds, and review it as a flashcard until you know it by heart.</p>
-            <a class="btn btn-ghost" href="app/#/carnet">Open my carnet</a>
-          </div>
-          <div id="carnet-demo"></div>
+    <section class="section tone-red ruled-bg" aria-labelledby="carnet-title">
+      <div class="container carnet-spot">
+        <div>
+          <p class="eyebrow">Signature feature</p>
+          <h2 id="carnet-title">Le Carnet Françella</h2>
+          <p>Your personal French notebook. Save a word straight from a lesson with its example sentence, hear how it sounds, and review it as a flashcard until you know it by heart.</p>
+          <a class="btn btn-ghost" href="app/#/carnet">Open my carnet</a>
         </div>
+        <div id="carnet-demo"></div>
       </div>
     </section>
 
@@ -136,17 +132,15 @@
       </div>
     </section>
 
-    <section class="section-tight" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="panel-ink contact-band on-ink">
-          <div>
-            <h2 id="contact-title">Let’s start your French journey</h2>
-            <p>Not sure which class fits? Send a WhatsApp message with the student’s grade or goal and Lochana will suggest one.</p>
-          </div>
-          <div class="cluster">
-            <a class="btn btn-whatsapp" data-wa href="https://wa.me/94767018670" rel="noopener">WhatsApp 076 701 8670</a>
-            <a class="btn btn-ghost" href="courses/">Browse courses</a>
-          </div>
+    <section class="section tone-blue ruled-bg" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-band">
+        <div>
+          <h2 id="contact-title">Let’s start your French journey</h2>
+          <p>Not sure which class fits? Send a WhatsApp message with the student’s grade or goal and Lochana will suggest one.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-whatsapp" data-wa href="https://wa.me/94767018670" rel="noopener">WhatsApp 076 701 8670</a>
+          <a class="btn btn-light" href="courses/">Browse courses</a>
         </div>
       </div>
     </section>
@@ -165,18 +159,22 @@
     document.querySelector('[data-bio]').textContent = BIO.intro;
     document.querySelectorAll('[data-wa]').forEach((a) => { a.href = whatsappLink('Hello! I would like to know more about French classes at Françella.'); });
 
-    document.getElementById('group-cards').innerHTML = Object.entries(GROUPS).map(([key, g]) => html`
-      <div class="card group-card">
-        <h3>${g.label}</h3>
-        <p class="muted" style="margin:0">${g.blurb}</p>
-        <ul>${raw(TRACKS.filter((t) => t.group === key).map((t) => html`<li><a href="courses/${t.slug}/">${t.title} ${raw(icon.arrow)}</a></li>`).join(''))}</ul>
-      </div>`).join('');
+    document.getElementById('group-cards').innerHTML = Object.entries(GROUPS).map(([key, g]) => {
+      const tracks = TRACKS.filter((t) => t.group === key);
+      return html`
+      <article class="group-col">
+        <a class="photo" href="courses/?group=${key}" tabindex="-1" aria-hidden="true"><img src="assets/img/${tracks[0].image}.webp" alt="" width="480" height="480" loading="lazy"></a>
+        <h3><a href="courses/?group=${key}">${g.label} ${raw(icon.arrow)}</a></h3>
+        <p>${g.blurb}</p>
+        <ul>${raw(tracks.map((t) => html`<li><a href="courses/${t.slug}/">${t.title} ${raw(icon.arrow)}</a></li>`).join(''))}</ul>
+      </article>`;
+    }).join('');
 
     // Testimonials and numbers appear only once approved in content.js.
     const quotes = approved(TESTIMONIALS);
     const stats = approved(STATS).filter((s) => s.label !== 'Course tracks');
     document.getElementById('proof').innerHTML = html`
-      <blockquote class="pull">${BIO.quote.text}<footer>Lochana</footer></blockquote>
+      <div class="quote-card"><blockquote class="pull">${BIO.quote.text}<footer>Lochana</footer></blockquote></div>
       ${raw(stats.length ? `<div class="cluster">${stats.map((s) => html`<div class="card card-tight"><strong class="num" style="font-size:var(--fs-xl)">${s.value}</strong><br><span class="muted">${s.label}</span></div>`).join('')}</div>` : '')}
       ${raw(quotes.map((q) => html`<blockquote class="pull" style="font-size:var(--fs-lg)">${q.quote}<footer>${q.name}, ${q.course}</footer></blockquote>`).join(''))}`;
 

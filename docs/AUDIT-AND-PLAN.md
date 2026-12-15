@@ -33,16 +33,25 @@
 
 ## Design direction
 
-A French exercise book rather than a tech product: warm ivory paper, ink-navy text, faint ruled lines and a red margin rule used sparingly, one restrained red accent for actions. Lochana’s portrait sits in an ink-navy arch (her white jacket disappears on ivory, so the dark panel is what makes her the focal point). Glass, glows and gradients are gone except a loading shimmer.
+**Updated Dec 2026 (bleu-blanc-rouge redesign).** The first version was an ivory exercise book, which read as too white and generic; the brief asked for French-flag colours with bold photography. The site is now built from full-bleed bands in the flag's blue and red, with white working cards on top:
+
+- Homepage hero: blue and red split on a diagonal with faint notebook rules; Lochana's portrait (unchanged files) sits in a white-framed blue arch on the red side. On phones the red band with her portrait comes first, then the blue band with the headline.
+- Header: white with a blue–white–red stripe underneath. Footer: deep navy with a white and red top edge.
+- Course catalogue and course pages lead with the course photos (mosaic, large card photos, a photo beside each course title).
+- Student portal and teacher admin: blue screens with white cards; Le Carnet and the teacher's lesson editor are red; sign-in screens use the blue/red split.
+
+**How the colour works.** `tokens.css` defines the palette and colour roles (`--text`, `--text-muted`, `--line`, button colours…). Any section with `.tone-blue`, `.tone-red` or `.tone-navy` swaps the roles to white-on-colour, and anything that paints a white surface (cards, notices, tables, flashcards, lesson rows) is listed with `:root` so it flips back to ink text. Buttons read their colours from the roles, so the same `.btn` works on ivory, in a card or on a band. The apps set `body[data-tone]` per screen (`tones` option of `startApp`).
 
 **Tokens** live in `assets/css/tokens.css` and are shared by the public site, the student portal and the teacher dashboard (`main.css` holds the shared components: buttons, cards, tags, fields, notices, tables, tabs, player, flashcards).
 
-| Token | Value | Contrast on ivory |
+| Token | Value | Contrast |
 |---|---|---|
-| `--ink` | `#15233f` | 14.6 : 1 |
-| `--text-muted` | `#4a5670` | 6.9 : 1 |
-| `--red` (text, buttons) | `#b4233a` | 6.1 : 1 (white on red 6.5 : 1) |
-| `--red-bright` (rules only) | `#e2324f` | decorative |
+| `--fr-blue` (bands, primary buttons) | `#0b3a8f` | white text 10.4 : 1 |
+| `--fr-red` (bands, accent buttons) | `#c0182f` | white text 6.2 : 1; as text on ivory 5.8 : 1 |
+| `--fr-red-hi` (red on blue: headline word, rules) | `#ff5a70` | 3.5 : 1, large text and decoration only |
+| `--on-blue-muted` / `--on-red-muted` | `#dbe4f7` / `#ffe3e7` | 8.2 : 1 / 5.1 : 1 |
+| `--ink` (text on light) | `#13234b` | 15 : 1 on white |
+| `--text-muted` (on light) | `#4a5670` | 6.9 : 1 on ivory |
 | `--whatsapp` | `#0f7a5c` | white text 5.3 : 1 |
 
 ### Typography

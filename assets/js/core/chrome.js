@@ -81,6 +81,7 @@ export function renderChrome() {
               <li><a href="${ROOT}app/">Student login</a></li>
               <li><a href="${ROOT}app/#/carnet">Le Carnet Françella</a></li>
               <li><a href="${ROOT}about/">About Lochana</a></li>
+              <li><a class="admin-link" href="${ROOT}teacher/">Teacher admin</a></li>
             </ul>
           </div>
           <div>

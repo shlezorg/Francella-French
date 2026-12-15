@@ -75,6 +75,8 @@ tests/                            access-control tests and browser walkthrough
 
 The site stays on GitHub Pages at the same URL; only `assets/js/config.js` and a Supabase project are new.
 
+No command line? [docs/SETUP-SUPABASE.md](docs/SETUP-SUPABASE.md) walks through the same setup in the Supabase website only (SQL Editor instead of `supabase db push`, and an SQL line instead of `make-teacher`).
+
 1. Create a Supabase project (region **Mumbai, ap-south-1** is closest to Sri Lanka).
 2. Link and push the schema from your computer:
    ```bash
@@ -82,7 +84,7 @@ The site stays on GitHub Pages at the same URL; only `assets/js/config.js` and a
    npx supabase link --project-ref <ref>
    npx supabase db push
    ```
-3. In Supabase **Authentication → URL configuration**: Site URL `https://shlezorg.github.io/Francella-French/`, and add `https://shlezorg.github.io/Francella-French/**` to redirect URLs. Turn on **Confirm email**. Set up custom SMTP before launch (the built-in mailer is rate-limited and meant for testing).
+3. In Supabase **Authentication → URL configuration**: Site URL `https://shlezorg.github.io/Francella-French/app/`, and add `https://shlezorg.github.io/Francella-French/**` to redirect URLs. Turn on **Confirm email**. Set up custom SMTP before launch (the built-in mailer is rate-limited and meant for testing).
 4. Put the project URL and **anon/publishable** key in `assets/js/config.js` and commit. These two values are public by design; never put the service role key there.
 5. Lochana signs up at `/app/#/signup`, then from your computer (with the service key in `.env`): `npm run make-teacher -- her@email`.
 6. Do **not** run `npm run demo:seed` against production. It refuses when `APP_ENV=production` or when the URL is not local (unless `ALLOW_DEMO_SEED=true`, meant for a separate staging project).

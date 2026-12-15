@@ -68,7 +68,8 @@ async function viewLogin({ sb, profile, main, refreshProfile }) {
     </form>
     <p class="small" style="margin-top:var(--s-4)"><a href="#/forgot">Forgot your password?</a></p>
     <hr style="margin:var(--s-4) 0">
-    <p class="small muted" style="margin:0">New to Françella? <a href="#/signup">Create a student account</a></p>`);
+    <p class="small muted" style="margin:0">New to Françella? <a href="#/signup">Create a student account</a></p>
+    <p class="small muted" style="margin:var(--s-2) 0 0">Lochana? Sign in here with your teacher account and the admin dashboard opens.</p>`);
   main.querySelector('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -611,6 +612,7 @@ startApp({
   nav: NAV,
   defaultRoute: 'home',
   publicRoutes: ['login', 'signup', 'forgot'],
+  tones: { login: 'split', signup: 'split', forgot: 'split', carnet: 'red' },
   routes: {
     login: viewLogin, signup: viewSignup, forgot: viewForgot,
     home: viewHome, enrol: viewEnrol, course: viewCourse, lesson: viewLesson, carnet: viewCarnet, account: viewAccount,

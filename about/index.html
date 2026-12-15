@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About Lochana Chandrakumara · Françella French Academy</title>
   <meta name="description" content="Meet Lochana Chandrakumara, the French teacher behind Françella French Academy, and see how her classes work.">
-  <meta name="theme-color" content="#15233f">
+  <meta name="theme-color" content="#0b3a8f">
   <link rel="icon" href="../assets/img/favicon.png">
   <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -18,27 +18,35 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="site-header" class="site-header" style="min-height:69px"></header>
   <main id="main">
-    <section class="section">
-      <div class="container profile-grid">
-        <div>
+    <section class="hero about-hero tone-blue" aria-labelledby="about-title">
+      <div class="container hero-grid">
+        <div class="hero-portrait">
           <div class="portrait-stage">
             <img src="../assets/img/lochana-portrait-480.webp"
                  srcset="../assets/img/lochana-portrait-480.webp 480w, ../assets/img/lochana-portrait-800.webp 800w"
-                 sizes="(min-width: 900px) 360px, 80vw" width="480" height="693"
-                 alt="Lochana Chandrakumara, French teacher">
+                 sizes="(min-width: 900px) 380px, 180px" width="480" height="693"
+                 alt="Lochana Chandrakumara, French teacher" fetchpriority="high">
           </div>
         </div>
-        <div class="reading">
+        <div class="hero-copy">
           <p class="eyebrow">Your teacher</p>
-          <h1 style="font-size:var(--fs-2xl)">Lochana Chandrakumara</h1>
-          <p class="muted" data-credential></p>
+          <h1 id="about-title">Lochana Chandrakumara</h1>
+          <p class="credential" data-credential></p>
           <p class="lede" data-bio></p>
-          <blockquote class="pull" data-quote></blockquote>
+        </div>
+      </div>
+    </section>
 
-          <h2 style="font-size:var(--fs-xl);margin-top:var(--s-6)">How I teach</h2>
+    <section class="section">
+      <div class="container profile-grid">
+        <div>
+          <div class="quote-card"><blockquote class="pull" data-quote></blockquote></div>
+        </div>
+        <div class="reading">
+          <h2 style="font-size:var(--fs-2xl)">How I teach</h2>
           <ul class="feature-list" style="grid-template-columns:1fr" id="approach"></ul>
 
-          <h2 style="font-size:var(--fs-xl);margin-top:var(--s-6)">A week in class</h2>
+          <h2 style="font-size:var(--fs-2xl);margin-top:var(--s-7)">A week in class</h2>
           <ol class="topic-list">
             <li><span><strong>Live class.</strong> We meet online at a fixed time, shown in Sri Lanka time in your portal, with the join link one tap away.</span></li>
             <li><span><strong>Video lesson.</strong> The key points are recorded with French captions, so you can replay them, slow them down and read along.</span></li>

@@ -620,6 +620,7 @@ startApp({
   defaultRoute: 'home',
   publicRoutes: [],
   loginUrl: `${ROOT}app/#/login`,
+  tones: { lesson: 'red' },
   guard: (profile) => (profile.role === 'teacher' ? null : `${ROOT}app/`),
   routes: {
     home: viewHome, courses: viewCourses, course: viewCourse, lesson: viewLesson,
